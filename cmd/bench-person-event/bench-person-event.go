@@ -249,7 +249,7 @@ func printResults(result *BenchResult) {
 	p95 := result.Latencies[int(float64(len(result.Latencies))*0.95)]
 	p99 := result.Latencies[int(float64(len(result.Latencies))*0.99)]
 
-	throughput := float64(result.Operations) / result.TotalDuration.Seconds()
+	throughput := float64(result.Operations) / totalLatency.Seconds() /*result.TotalDuration.Seconds()*/
 
 	fmt.Printf("\n=== Benchmark Results ===\n")
 	fmt.Printf("Total Operations: %d\n", result.Operations)
